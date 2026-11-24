@@ -1,0 +1,123 @@
+mutation InsertUser @auth(level: USER) {
+  user_insert(data: { id_expr: "auth.uid", email: "user@example.com", name: "User", createdAt_expr: "request.time" })
+}
+
+mutation UpdateUser @auth(level: USER) {
+  user_update(key: { id_expr: "auth.uid" }, data: { name: "New Name" })
+}
+
+mutation DeleteUser @auth(level: USER) {
+  user_delete(key: { id_expr: "auth.uid" })
+}
+
+query GetUser @auth(level: USER) {
+  user(key: { id_expr: "auth.uid" }) {
+    name
+    email
+  }
+}
+
+query ListUsers @auth(level: USER) {
+  users {
+    name
+  }
+}
+
+mutation InsertWearableDevice @auth(level: USER) {
+  wearableDevice_insert(data: { serialNumber: "SN123", firmwareVersion: "1.0", batteryLevel: 100, user: { id_expr: "auth.uid" } })
+}
+
+mutation UpdateWearableDevice @auth(level: USER) {
+  wearableDevice_update(key: { id: "00000000-0000-0000-0000-000000000000" }, data: { firmwareVersion: "1.1" })
+}
+
+mutation DeleteWearableDevice @auth(level: USER) {
+  wearableDevice_delete(key: { id: "00000000-0000-0000-0000-000000000000" })
+}
+
+query GetWearableDevice @auth(level: USER) {
+  wearableDevice(id: "00000000-0000-0000-0000-000000000000") {
+    serialNumber
+  }
+}
+
+query ListWearableDevices @auth(level: USER) {
+  wearableDevices(where: { userId: { eq_expr: "auth.uid" } }) {
+    serialNumber
+  }
+}
+
+mutation InsertBiometricData @auth(level: USER) {
+  biometricData_insert(data: { timestamp_expr: "request.time", bodyTemperature: 98.6, motionIndex: 0.5, wearableDeviceId: "00000000-0000-0000-0000-000000000000" })
+}
+
+mutation UpdateBiometricData @auth(level: USER) {
+  biometricData_update(key: { id: "00000000-0000-0000-0000-000000000000" }, data: { bodyTemperature: 99.0 })
+}
+
+mutation DeleteBiometricData @auth(level: USER) {
+  biometricData_delete(key: { id: "00000000-0000-0000-0000-000000000000" })
+}
+
+query GetBiometricData @auth(level: USER) {
+  biometricData(id: "00000000-0000-0000-0000-000000000000") {
+    bodyTemperature
+  }
+}
+
+query ListBiometricData @auth(level: USER) {
+  biometricDatas(where: { wearableDeviceId: { eq: "00000000-0000-0000-0000-000000000000" } }) {
+    timestamp
+    bodyTemperature
+  }
+}
+
+mutation InsertCycleLog @auth(level: USER) {
+  cycleLog_insert(data: { startDate: "2023-01-01", phase: "follicular", user: { id_expr: "auth.uid" } })
+}
+
+mutation UpdateCycleLog @auth(level: USER) {
+  cycleLog_update(key: { id: "00000000-0000-0000-0000-000000000000" }, data: { phase: "ovulatory" })
+}
+
+mutation DeleteCycleLog @auth(level: USER) {
+  cycleLog_delete(key: { id: "00000000-0000-0000-0000-000000000000" })
+}
+
+query GetCycleLog @auth(level: USER) {
+  cycleLog(id: "00000000-0000-0000-0000-000000000000") {
+    phase
+  }
+}
+
+query ListCycleLogs @auth(level: USER) {
+  cycleLogs(where: { userId: { eq_expr: "auth.uid" } }) {
+    startDate
+    phase
+  }
+}
+
+mutation InsertSymptomEntry @auth(level: USER) {
+  symptomEntry_insert(data: { date: "2023-01-01", symptomType: "headache", user: { id_expr: "auth.uid" } })
+}
+
+mutation UpdateSymptomEntry @auth(level: USER) {
+  symptomEntry_update(key: { id: "00000000-0000-0000-0000-000000000000" }, data: { severityScore: 5 })
+}
+
+mutation DeleteSymptomEntry @auth(level: USER) {
+  symptomEntry_delete(key: { id: "00000000-0000-0000-0000-000000000000" })
+}
+
+query GetSymptomEntry @auth(level: USER) {
+  symptomEntry(id: "00000000-0000-0000-0000-000000000000") {
+    symptomType
+  }
+}
+
+query ListSymptomEntries @auth(level: USER) {
+  symptomEntries(where: { userId: { eq_expr: "auth.uid" } }) {
+    date
+    symptomType
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "309604849507",
+    "project_id": "easeflow-ca1cb",
+    "storage_bucket": "easeflow-ca1cb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:309604849507:android:464c273ac61a0c77ec6556",
+        "android_client_info": {
+          "package_name": "com.example.easeflow"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "309604849507-tgo7cdna44s6fjs0vs8l4mjaj5onuau2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.easeflow",
+            "certificate_hash": "e8e253efe5da93bb1488ea57b9608f94454ccba3"
+          }
+        },
+        {
+          "client_id": "309604849507-7vljvvcmqtvunbqjg2e33ehhqf8p698j.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBuD0PtWgrG53fLGOINbIYO4Udf3NO8Nr0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "309604849507-7vljvvcmqtvunbqjg2e33ehhqf8p698j.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "309604849507-ti25hci5dcl57tniokk3tmcapohs2kb4.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.easeflow"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

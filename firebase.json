@@ -1,0 +1,51 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "easeflow-ca1cb",
+          "appId": "1:309604849507:android:464c273ac61a0c77ec6556",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "easeflow-ca1cb",
+          "configurations": {
+            "android": "1:309604849507:android:464c273ac61a0c77ec6556",
+            "ios": "1:309604849507:ios:961e4861006b8fdfec6556",
+            "macos": "1:309604849507:ios:961e4861006b8fdfec6556",
+            "web": "1:309604849507:web:5b772ac151d64497ec6556",
+            "windows": "1:309604849507:web:efa1062c106f246dec6556"
+          }
+        }
+      }
+    }
+  },
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "disallowLegacyRuntimeConfig": true,
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local"
+      ],
+      "predeploy": [
+        "npm --prefix \"$RESOURCE_DIR\" run lint",
+        "npm --prefix \"$RESOURCE_DIR\" run build"
+      ]
+    }
+  ]
+}

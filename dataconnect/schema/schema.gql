@@ -1,0 +1,39 @@
+type User @table {
+  email: String!
+  name: String!
+  createdAt: Timestamp!
+  birthDate: Date
+  healthGoals: String
+}
+
+type WearableDevice @table {
+  serialNumber: String!
+  firmwareVersion: String!
+  batteryLevel: Int!
+  lastSyncAt: Timestamp
+  user: User!
+}
+
+type BiometricData @table {
+  timestamp: Timestamp!
+  bodyTemperature: Float!
+  motionIndex: Float!
+  heartRateVariability: Float
+  wearableDevice: WearableDevice!
+}
+
+type CycleLog @table {
+  startDate: Date!
+  phase: String!
+  endDate: Date
+  cycleNotes: String
+  user: User!
+}
+
+type SymptomEntry @table {
+  date: Date!
+  symptomType: String!
+  severityScore: Int
+  comments: String
+  user: User!
+}

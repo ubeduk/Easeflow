@@ -1,0 +1,78 @@
+mutation CreateSeedData @transaction {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      email: "alice@example.com",
+      name: "Alice",
+      createdAt: "2023-01-01T00:00:00Z"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      email: "bob@example.com",
+      name: "Bob",
+      createdAt: "2023-02-01T00:00:00Z"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440002",
+      email: "charlie@example.com",
+      name: "Charlie",
+      createdAt: "2023-03-01T00:00:00Z"
+    }
+  ])
+  wearableDevice_insertMany(data: [
+    {
+      id: "660e8400-e29b-41d4-a716-446655440000",
+      serialNumber: "SN001",
+      firmwareVersion: "1.0.0",
+      batteryLevel: 85,
+      userId: "550e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      id: "660e8400-e29b-41d4-a716-446655440001",
+      serialNumber: "SN002",
+      firmwareVersion: "1.0.1",
+      batteryLevel: 92,
+      userId: "550e8400-e29b-41d4-a716-446655440001"
+    }
+  ])
+  biometricData_insertMany(data: [
+    {
+      timestamp: "2023-04-01T10:00:00Z",
+      bodyTemperature: 36.6,
+      motionIndex: 0.5,
+      wearableDeviceId: "660e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      timestamp: "2023-04-01T11:00:00Z",
+      bodyTemperature: 36.7,
+      motionIndex: 0.8,
+      wearableDeviceId: "660e8400-e29b-41d4-a716-446655440001"
+    }
+  ])
+  cycleLog_insertMany(data: [
+    {
+      startDate: "2023-05-01",
+      phase: "follicular",
+      userId: "550e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      startDate: "2023-05-01",
+      phase: "luteal",
+      userId: "550e8400-e29b-41d4-a716-446655440001"
+    }
+  ])
+  symptomEntry_insertMany(data: [
+    {
+      date: "2023-05-02",
+      symptomType: "headache",
+      severityScore: 3,
+      userId: "550e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      date: "2023-05-03",
+      symptomType: "fatigue",
+      severityScore: 5,
+      userId: "550e8400-e29b-41d4-a716-446655440001"
+    }
+  ])
+}
